@@ -26,7 +26,11 @@ extension SwiftfinApp {
                 #endif
 
             var multiplexHandler = MultiplexLogHandler(handlers)
+            #if DEBUG
             multiplexHandler.logLevel = .trace
+            #else
+            multiplexHandler.logLevel = .info
+            #endif
             return multiplexHandler
         }
 
