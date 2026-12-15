@@ -35,17 +35,10 @@ struct CinematicSelectionContentGroup: ContentGroup {
 
     private struct SelectionView: View {
 
-        @Environment(\.frameForParentView)
-        private var frameForParentView
-
         @Router
         private var router
 
         let viewModel: CinematicSelectionContentGroupViewModel
-
-        private var parentFrame: CGRect {
-            frameForParentView[.scrollView, default: .zero].frame
-        }
 
         private func itemSelectorImageSource(for item: BaseItemDto) -> ImageSource? {
             if item.type == .episode {

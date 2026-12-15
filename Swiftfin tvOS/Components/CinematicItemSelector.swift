@@ -17,9 +17,6 @@ struct CinematicItemSelector<Item: Poster, TopContent: View>: View {
     @FocusState
     private var isSectionFocused
 
-    @FocusedValue(\.focusedPoster)
-    private var focusedPoster
-
     @State
     private var selectedPoster: AnyPoster?
 
@@ -47,12 +44,6 @@ struct CinematicItemSelector<Item: Poster, TopContent: View>: View {
 
     private var selectedItem: Item? {
         resolvedSelectedPoster?._poster as? Item
-    }
-
-    private func updateSelectedPoster() {
-        guard isSectionFocused, let focusedPoster else { return }
-
-        selectedPoster = focusedPoster
     }
 
     @ContentBuilder
@@ -102,14 +93,43 @@ struct CinematicItemSelector<Item: Poster, TopContent: View>: View {
                 (location: 1, opacity: 0)
             }
         }
-        .onChange(of: focusedPoster) {
-            updateSelectedPoster()
-        }
-        .onChange(of: isSectionFocused) {
-            updateSelectedPoster()
+        .background {
+            FocusedPosterObserver(
+                isSectionFocused: isSectionFocused,
+                selectedPoster: $selectedPoster
+            )
         }
         .focusSection()
         .focused($isSectionFocused)
+    }
+}
+
+/// Isolates the focused poster observation so unrelated focus changes only re-render this view
+private struct FocusedPosterObserver: View {
+
+    @FocusedValue(\.focusedPoster)
+    private var focusedPoster
+
+    let isSectionFocused: Bool
+
+    @Binding
+    var selectedPoster: AnyPoster?
+
+    private func updateSelectedPoster() {
+        guard isSectionFocused, let focusedPoster else { return }
+
+        selectedPoster = focusedPoster
+    }
+
+    @ContentBuilder
+    var body: some View {
+        Color.clear
+            .onChange(of: focusedPoster) {
+                updateSelectedPoster()
+            }
+            .onChange(of: isSectionFocused) {
+                updateSelectedPoster()
+            }
     }
 }
 
