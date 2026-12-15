@@ -9,7 +9,6 @@
 import FactoryKit
 import Foundation
 import Nuke
-import Pulse
 import UIKit
 
 extension ImagePipeline {
@@ -67,14 +66,7 @@ extension ImagePipeline.Swiftfin {
     static let posters: ImagePipeline = ImagePipeline(delegate: SwiftfinImagePipelineDelegate()) { config in
         config.dataCache = DataCache.Swiftfin.posters
 
-        let dataLoader = DataLoader(
-            configuration: .swiftfin
-        )
-        dataLoader.delegate = URLSessionProxyDelegate(
-            logger: NetworkLogger.swiftfin(),
-            delegate: nil
-        )
-        config.dataLoader = dataLoader
+        config.dataLoader = DataLoader(configuration: .swiftfin)
     }
 
     /// The `ImagePipeline` used for images that should have longer lifetimes and usable
@@ -82,14 +74,7 @@ extension ImagePipeline.Swiftfin {
     static let local: ImagePipeline = ImagePipeline(delegate: SwiftfinImagePipelineDelegate()) { config in
         config.dataCache = DataCache.Swiftfin.local
 
-        let dataLoader = DataLoader(
-            configuration: .swiftfin
-        )
-        dataLoader.delegate = URLSessionProxyDelegate(
-            logger: NetworkLogger.swiftfin(),
-            delegate: nil
-        )
-        config.dataLoader = dataLoader
+        config.dataLoader = DataLoader(configuration: .swiftfin)
     }
 
     /// An `ImagePipeline` for images to prevent more important images from losing their cache.
