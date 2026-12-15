@@ -21,7 +21,7 @@ extension ItemView {
         @ContentBuilder
         var body: some View {
             Button {
-                router.route(to: .item(id: id))
+                router.routeOrReturn(to: .item(id: id))
             } label: {
                 Label {
                     Text(title)

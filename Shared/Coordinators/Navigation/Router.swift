@@ -53,6 +53,13 @@ struct Router: DynamicProperty {
             )
         }
 
+        /// Returns to `route` if it is already open, otherwise routes to it
+        func routeOrReturn(to route: NavigationRoute) {
+            if router.navigationCoordinator?.returnToExisting(route) == true { return }
+
+            self.route(to: route)
+        }
+
         func route(
             to route: NavigationRoute,
             style: NavigationRoute.TransitionStyle,

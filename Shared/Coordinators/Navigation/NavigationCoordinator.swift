@@ -29,6 +29,47 @@ final class NavigationCoordinator: ObservableObject {
     @Published
     var presentedFullScreen: PresentedRoute?
 
+    private weak var parent: NavigationCoordinator?
+
+    private func makeChild() -> NavigationCoordinator {
+        let child = NavigationCoordinator()
+        child.parent = self
+        return child
+    }
+
+    /// Returns to `route` if it is already open in this coordinator or one presenting it,
+    /// dismissing everything above it
+    func returnToExisting(_ route: NavigationRoute) -> Bool {
+        var coordinator: NavigationCoordinator? = self
+
+        while let current = coordinator {
+            if let index = current.path.lastIndex(where: { $0.id == route.id }) {
+                current.path.removeSubrange(current.path.index(after: index)...)
+                current.dismissPresented()
+                return true
+            }
+
+            if let parent = current.parent,
+               let presented = [parent.presentedSheet, parent.presentedFullScreen]
+                .compactMap(\.self)
+                .first(where: { $0.coordinator === current }),
+               presented.route.id == route.id {
+                current.path.removeAll()
+                current.dismissPresented()
+                return true
+            }
+
+            coordinator = current.parent
+        }
+
+        return false
+    }
+
+    private func dismissPresented() {
+        presentedSheet = nil
+        presentedFullScreen = nil
+    }
+
     func push(
         _ route: NavigationRoute
     ) {
@@ -42,13 +83,13 @@ final class NavigationCoordinator: ObservableObject {
         case .push, .sheet:
             presentedSheet = .init(
                 route: route,
-                coordinator: .init()
+                coordinator: makeChild()
             )
 
         case .fullscreen:
             presentedFullScreen = .init(
                 route: route,
-                coordinator: .init()
+                coordinator: makeChild()
             )
         }
         #else
@@ -59,14 +100,14 @@ final class NavigationCoordinator: ObservableObject {
         case .sheet:
             presentedSheet = .init(
                 route: route,
-                coordinator: .init()
+                coordinator: makeChild()
             )
 
         case .fullscreen:
             withAnimation {
                 presentedFullScreen = .init(
                     route: route,
-                    coordinator: .init()
+                    coordinator: makeChild()
                 )
             }
         }
