@@ -51,14 +51,36 @@ final class ItemContentGroupProvider: ViewModel, ContentGroupProvider {
 
                 let changedItem = store?[update.itemID]?.value
 
-                if update.itemID == self.id || changedItem?.seriesID == self.id || changedItem?.seasonID == self.id ||
-                    changedItem?.type == nil {
+                if update.itemID == self.id {
                     return ContentGroupRefreshRequest()
+                }
+
+                // Episode cards observe their own records, so only the play button needs updating
+                if changedItem?.seriesID == self.id || changedItem?.seasonID == self.id || changedItem?.type == nil {
+                    self.refreshPlaybackIntent()
                 }
 
                 return nil
             }
             .eraseToAnyPublisher()
+    }
+
+    private var playbackIntentTask: Task<Void, Never>?
+
+    /// Coalesces bursts of child progress updates into one lookup
+    private func refreshPlaybackIntent() {
+        playbackIntentTask?.cancel()
+        playbackIntentTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(350))
+
+            guard let self,
+                  !Task.isCancelled,
+                  let userSession = self.userSession,
+                  let intent = try? await self.resolvePlaybackIntent(for: self.item, userSession: userSession),
+                  !Task.isCancelled else { return }
+
+            self.playbackIntent = intent
+        }
     }
 
     init(item: BaseItemDto) {
