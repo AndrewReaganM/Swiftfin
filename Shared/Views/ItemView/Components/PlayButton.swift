@@ -12,6 +12,9 @@ import SwiftUI
 
 struct PlayButton: View {
 
+    @AdaptiveLayout
+    private var viewLayout
+
     @AppTheme
     private var theme
 
@@ -45,10 +48,10 @@ struct PlayButton: View {
         Button {
             play()
         } label: {
-            HStack {
+            HStack(spacing: viewLayout.value(standard: 8, large: 24)) {
                 Image(systemName: "play.fill")
 
-                VStack(spacing: 2) {
+                VStack(spacing: viewLayout.value(standard: 2, large: -8)) {
                     Text(provider.playbackIntent?.item.playButtonLabel ?? L10n.play)
 
                     if let mediaSource {
@@ -60,6 +63,7 @@ struct PlayButton: View {
             }
             .font(.callout)
             .fontWeight(.semibold)
+            .padding(.horizontal)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .backport
             .glassEffect(
