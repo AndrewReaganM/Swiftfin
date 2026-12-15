@@ -102,7 +102,13 @@ final class ItemRecord: Identifiable {
         previousMetadata.userData = nil
 
         let excluded: Set<String> = ["Id", "UserData", "CurrentProgram", "PlaylistItemId"]
-        let metadataFields = patch.fields.subtracting(excluded)
+        var metadataFields = patch.fields.subtracting(excluded)
+
+        // List responses can disagree with full items on streams for items with
+        // multiple versions, which would otherwise flag a metadata change on every load
+        if patch.scope == .partial, previous.mediaSources != nil {
+            metadataFields.remove("MediaStreams")
+        }
         // Revision changes are committed only after decoding succeeds
         var metadataRevisions = self.metadataRevisions
         var value = previous
