@@ -78,9 +78,12 @@ struct Router: DynamicProperty {
         }
     }
 
+    @Environment(\.router)
+    private var router
+
     /// `.dismiss` causes changes on disappear
-    @Environment(\.self)
-    private var environment
+    @Environment(\.dismiss)
+    private var dismiss
 
     private let wrapperBox: PublishedBox<Wrapper?> = .init(initialValue: nil)
 
@@ -90,8 +93,8 @@ struct Router: DynamicProperty {
         }
 
         let value = Wrapper(
-            router: environment.router,
-            dismiss: environment.dismiss
+            router: router,
+            dismiss: dismiss
         )
         wrapperBox.value = value
         return value
