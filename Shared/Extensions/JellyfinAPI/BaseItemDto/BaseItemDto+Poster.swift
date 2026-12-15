@@ -28,11 +28,9 @@ extension BaseItemDto: Poster {
         }
     }
 
-    func resolveEnvironment(_ environment: EnvironmentValues) -> Environment {
-        let viewContext = environment.viewContext
-
-        return .init(
-            useParent: viewContext.contains(.isThumb) && environment.posterConfiguration.useSeriesLandscapeBackdrop,
+    func resolveEnvironment(viewContext: ViewContext, posterConfiguration: PosterConfiguration) -> Environment {
+        .init(
+            useParent: viewContext.contains(.isThumb) && posterConfiguration.useSeriesLandscapeBackdrop,
             viewContext: viewContext
         )
     }

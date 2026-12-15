@@ -30,8 +30,8 @@ extension SessionInfoDto: Poster {
         nowPlayingItem?.systemImage ?? "person.fill"
     }
 
-    func resolveEnvironment(_ environment: EnvironmentValues) -> Environment {
-        nowPlayingItem?.resolveEnvironment(environment) ?? .default
+    func resolveEnvironment(viewContext: ViewContext, posterConfiguration: PosterConfiguration) -> Environment {
+        nowPlayingItem?.resolveEnvironment(viewContext: viewContext, posterConfiguration: posterConfiguration) ?? .default
     }
 
     func posterAccessibility(configuration: PosterConfiguration) -> PosterAccessibility {

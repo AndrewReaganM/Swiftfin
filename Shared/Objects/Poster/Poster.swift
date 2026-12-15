@@ -27,7 +27,7 @@ protocol Poster: Displayable, Hashable, Identifiable, SystemImageable {
 
     func posterAccessibility(configuration: PosterConfiguration) -> PosterAccessibility
 
-    func resolveEnvironment(_ environment: EnvironmentValues) -> Environment
+    func resolveEnvironment(viewContext: ViewContext, posterConfiguration: PosterConfiguration) -> Environment
 
     @ImageSourceBuilder
     func imageSources(
@@ -107,7 +107,7 @@ extension Poster {
         nil
     }
 
-    func resolveEnvironment(_: EnvironmentValues) -> Environment {
+    func resolveEnvironment(viewContext: ViewContext, posterConfiguration: PosterConfiguration) -> Environment {
         .default
     }
 

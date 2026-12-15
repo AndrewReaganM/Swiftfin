@@ -12,8 +12,10 @@ import SwiftUI
 
 struct PosterImage<Element: Poster>: View {
 
-    @Environment(\.self)
-    private var environment
+    @Environment(\.posterConfiguration)
+    private var posterConfiguration
+    @Environment(\.viewContext)
+    private var viewContext
 
     private let contentMode: ContentMode
     @SharedPoster
@@ -39,7 +41,10 @@ struct PosterImage<Element: Poster>: View {
         element.imageSources(
             for: displayType,
             size: size,
-            environment: element.resolveEnvironment(environment)
+            environment: element.resolveEnvironment(
+                viewContext: viewContext,
+                posterConfiguration: posterConfiguration
+            )
         )
     }
 

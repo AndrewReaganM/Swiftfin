@@ -33,8 +33,8 @@ extension ItemEntry: @MainActor Poster {
         snapshot.posterAccessibility(configuration: configuration)
     }
 
-    func resolveEnvironment(_ environment: EnvironmentValues) -> Environment {
-        snapshot.resolveEnvironment(environment)
+    func resolveEnvironment(viewContext: ViewContext, posterConfiguration: PosterConfiguration) -> Environment {
+        snapshot.resolveEnvironment(viewContext: viewContext, posterConfiguration: posterConfiguration)
     }
 
     func imageSources(for displayType: PosterDisplayType, environment: Environment) -> [ImageSource] {
