@@ -33,7 +33,8 @@ struct ContentGroupView<Provider: ContentGroupProvider>: View {
     @State
     private var viewModel: ContentGroupViewModel<Provider>
 
-    @StateObject
+    /// Owned without observing: focus changes would otherwise re-render every group
+    @State
     private var focusCoordinator = FocusCoordinator(waitingFor: Focus.content.rawValue, focusPlaceholder: true)
 
     @TabItemSelected
