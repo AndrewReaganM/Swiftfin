@@ -44,9 +44,11 @@ struct NavigationInjectionView: View {
         NavigationStack(path: $coordinator.path) {
             content
                 .trackingFrame(for: .layoutContainer)
+                .providingDismissBox()
                 .navigationDestination(for: NavigationRoute.self) { route in
                     route.destination
                         .trackingFrame(for: .layoutContainer)
+                        .providingDismissBox()
                         .removingViewContext(.isTabRoot)
                         .environment(
                             \.router,

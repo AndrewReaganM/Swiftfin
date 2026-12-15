@@ -36,7 +36,11 @@ struct Router: DynamicProperty {
     struct Wrapper {
 
         let router: NavigationCoordinator.Router
-        let dismiss: DismissAction
+        let dismissBox: DismissBox?
+
+        func dismiss() {
+            dismissBox?.action?()
+        }
 
         var isRootOfPath: Bool {
             router.isRootOfPath
@@ -81,9 +85,8 @@ struct Router: DynamicProperty {
     @Environment(\.router)
     private var router
 
-    /// `.dismiss` causes changes on disappear
-    @Environment(\.dismiss)
-    private var dismiss
+    @Environment(\.dismissBox)
+    private var dismissBox
 
     private let wrapperBox: PublishedBox<Wrapper?> = .init(initialValue: nil)
 
@@ -94,14 +97,49 @@ struct Router: DynamicProperty {
 
         let value = Wrapper(
             router: router,
-            dismiss: dismiss
+            dismissBox: dismissBox
         )
         wrapperBox.value = value
         return value
     }
 }
 
+/// Stable holder for a navigation destination's `DismissAction`.
+/// Reading `.dismiss` in `@Router` would re-render every user whenever the action changes.
+@MainActor
+final class DismissBox {
+
+    var action: DismissAction?
+}
+
+private struct DismissBoxModifier: ViewModifier {
+
+    @Environment(\.dismiss)
+    private var dismiss
+
+    @State
+    private var box = DismissBox()
+
+    func body(content: Content) -> some View {
+        box.action = dismiss
+
+        return content
+            .environment(\.dismissBox, box)
+    }
+}
+
+extension View {
+
+    @ContentBuilder
+    func providingDismissBox() -> some View {
+        modifier(DismissBoxModifier())
+    }
+}
+
 extension EnvironmentValues {
+
+    @Entry
+    var dismissBox: DismissBox? = nil
 
     @Entry
     var router: NavigationCoordinator.Router = .init(
