@@ -25,7 +25,7 @@ struct FocusedPosterCinematicBackgroundView: View {
                 item: focusedPoster,
                 debounce: 0.5
             ) { item in
-                ImageView(item?.imageSources(for: .landscape, environment: .init(viewContext: .isBackdrop)) ?? [])
+                ImageView(item?.imageSources(for: .landscape, environment: .init(maxWidth: 800, viewContext: .isBackdrop)) ?? [])
                     .failure {
                         EmptyView()
                     }

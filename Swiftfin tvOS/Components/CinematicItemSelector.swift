@@ -81,7 +81,7 @@ struct CinematicItemSelector<Item: Poster, TopContent: View>: View {
                 item: resolvedSelectedPoster,
                 debounce: 0.5
             ) { item in
-                ImageView(item?.imageSources(for: .landscape, environment: .init(viewContext: .isBackdrop)) ?? [])
+                ImageView(item?.imageSources(for: .landscape, environment: .init(maxWidth: 1920, viewContext: .isBackdrop)) ?? [])
                     .failure {
                         EmptyView()
                     }
