@@ -49,9 +49,13 @@ final class ItemContentGroupProvider: ViewModel, ContentGroupProvider {
                 guard self.item.type == .series || self.item.type == .season,
                       update.userDataChanged else { return nil }
 
+                if update.itemID == self.id {
+                    return update.isPlayedChanged ? ContentGroupRefreshRequest() : nil
+                }
+
                 let changedItem = store?[update.itemID]?.value
 
-                if update.itemID == self.id || changedItem?.seriesID == self.id || changedItem?.seasonID == self.id ||
+                if changedItem?.seriesID == self.id || changedItem?.seasonID == self.id ||
                     changedItem?.type == nil {
                     return ContentGroupRefreshRequest()
                 }

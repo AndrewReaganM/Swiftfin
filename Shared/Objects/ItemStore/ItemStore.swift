@@ -36,6 +36,7 @@ final class ItemStore {
         let itemID: String
         var metadataChanged = false
         var userDataChanged = false
+        var isPlayedChanged = false
 
         var hasChanges: Bool {
             metadataChanged || userDataChanged

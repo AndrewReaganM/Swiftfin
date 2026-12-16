@@ -176,7 +176,8 @@ final class ItemRecord: Identifiable {
         let update = ItemStore.Update(
             itemID: id,
             metadataChanged: previousMetadata != updatedMetadata || previousProgramID != currentProgram?.id,
-            userDataChanged: previousUserData != value.userData
+            userDataChanged: previousUserData != value.userData,
+            isPlayedChanged: (previousUserData?.isPlayed == true) != (value.userData?.isPlayed == true)
         )
 
         if value != metadata {
