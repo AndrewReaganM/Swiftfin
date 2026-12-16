@@ -440,23 +440,26 @@ extension VideoPlayer {
                 }
                 .store(in: &cancellables)
 
-            focusCoordinator.$focusedIDs
-                .dropFirst()
-                .receive(on: DispatchQueue.main)
-                .sink { [weak self] focusedIDs in
-                    guard let self else { return }
+            Task { [weak self, focusCoordinator] in
+                let focusedIDs = ObservableValues {
+                    focusCoordinator.focusedIDs
+                }
+
+                for await ids in focusedIDs {
+                    guard !Task.isCancelled, let self else { return }
 
                     #if os(tvOS)
                     if let supplement = self.selectedSupplement,
                        self.pendingSupplementFocusID == supplement.id,
-                       focusedIDs.contains(supplement.preferredFocusID) {
+                       ids.contains(supplement.preferredFocusID) {
                         self.pendingSupplementFocusID = nil
                     }
                     #endif
 
                     self.refreshAutoDismiss()
                 }
-                .store(in: &cancellables)
+            }
+            .store(in: &cancellables)
 
             #if os(iOS)
             jumpProgressObserver.timer

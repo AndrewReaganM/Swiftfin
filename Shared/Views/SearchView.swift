@@ -28,7 +28,7 @@ struct SearchView: View {
     @State
     private var viewModel = SearchViewModel()
 
-    @StateObject
+    @State
     private var focusCoordinator: FocusCoordinator = .init()
 
     @TabItemSelected
@@ -130,7 +130,7 @@ struct SearchView: View {
             prompt: L10n.search
         )
         .searchFocused($isSearchFocused)
-        .environmentObject(focusCoordinator)
+        .environment(focusCoordinator)
         #if os(tvOS)
         .modifier(SearchSafeAreaModifier())
         #endif

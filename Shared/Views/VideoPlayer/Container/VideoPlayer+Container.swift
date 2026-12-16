@@ -373,7 +373,7 @@ extension VideoPlayer {
                     content: PlayerContainerView(player: player, videoSize: videoSize)
                         .modifier(LayoutEnvironment())
                         .environment(viewState)
-                        .environmentObject(viewState.focusCoordinator)
+                        .environment(viewState.focusCoordinator)
                         .environment(mediaSession)
                         .eraseToAnyView(),
                     environment: hostingEnvironment
@@ -393,7 +393,7 @@ extension VideoPlayer {
                     content: PlaybackControlsContainerView(playbackControls: playbackControls)
                         .modifier(LayoutEnvironment())
                         .environment(viewState)
-                        .environmentObject(viewState.focusCoordinator)
+                        .environment(viewState.focusCoordinator)
                         .environment(mediaSession)
                         .eraseToAnyView(),
                     environment: hostingEnvironment
@@ -412,7 +412,7 @@ extension VideoPlayer {
             let content = SupplementContainerView()
                 .modifier(LayoutEnvironment())
                 .environment(viewState)
-                .environmentObject(viewState.focusCoordinator)
+                .environment(viewState.focusCoordinator)
                 .environment(mediaSession)
                 .eraseToAnyView()
 
@@ -430,7 +430,7 @@ extension VideoPlayer {
                     content: OverlayActions()
                         .modifier(LayoutEnvironment())
                         .environment(viewState)
-                        .environmentObject(viewState.focusCoordinator)
+                        .environment(viewState.focusCoordinator)
                         .eraseToAnyView(),
                     environment: hostingEnvironment
                 )

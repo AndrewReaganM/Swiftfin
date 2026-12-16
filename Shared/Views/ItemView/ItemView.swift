@@ -37,7 +37,7 @@ struct ItemView: View {
 
     @StateObject
     private var deleteViewModel: ItemEditorViewModel
-    @StateObject
+    @State
     private var focusCoordinator = FocusCoordinator(waitingFor: Component.play)
     @StateObject
     private var provider: ItemContentGroupProvider
@@ -159,7 +159,7 @@ struct ItemView: View {
         .onFirstAppear {
             viewModel.refresh()
         }
-        .environmentObject(focusCoordinator)
+        .environment(focusCoordinator)
         .confirmationDialog(
             L10n.deleteItemConfirmationMessage,
             isPresented: $provider.isPresentingDeleteConfirmation,

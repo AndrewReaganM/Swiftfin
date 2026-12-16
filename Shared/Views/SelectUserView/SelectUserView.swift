@@ -51,7 +51,7 @@ struct SelectUserView: View {
     @State
     private var isPresentingConfirmDeleteUsers = false
 
-    @StateObject
+    @State
     private var focusCoordinator = FocusCoordinator(waitingFor: Focus.focusedUserButton.rawValue)
     @StateObject
     private var viewModel = SelectUserViewModel()
@@ -471,6 +471,6 @@ struct SelectUserView: View {
             }
         }
         .errorMessage($viewModel.error)
-        .environmentObject(focusCoordinator)
+        .environment(focusCoordinator)
     }
 }

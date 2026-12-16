@@ -33,7 +33,6 @@ struct ContentGroupView<Provider: ContentGroupProvider>: View {
     @State
     private var viewModel: ContentGroupViewModel<Provider>
 
-    /// Owned without observing: focus changes would otherwise re-render every group
     @State
     private var focusCoordinator = FocusCoordinator(waitingFor: Focus.content.rawValue, focusPlaceholder: true)
 
@@ -176,6 +175,6 @@ struct ContentGroupView<Provider: ContentGroupProvider>: View {
                 }
             }
         }
-        .environmentObject(focusCoordinator)
+        .environment(focusCoordinator)
     }
 }

@@ -22,8 +22,8 @@ extension ItemView {
         @AdaptiveLayout
         private var viewLayout
 
-        @EnvironmentObject
-        private var focusCoordinator: FocusCoordinator
+        @Environment(FocusCoordinator.self)
+        private var focusCoordinator
 
         @ObservedObject
         var provider: ItemContentGroupProvider

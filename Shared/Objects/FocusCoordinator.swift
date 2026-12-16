@@ -9,7 +9,8 @@
 import SwiftUI
 
 @MainActor
-final class FocusCoordinator: ObservableObject {
+@Observable
+final class FocusCoordinator {
 
     fileprivate struct Request: Equatable {
 
@@ -29,16 +30,13 @@ final class FocusCoordinator: ObservableObject {
         case fallback
     }
 
-    @Published
     private(set) var focusedIDs: Set<String> = []
-    @Published
     private(set) var lastFocusedIDs: Set<String> = []
-    @Published
     fileprivate var request: Request?
 
-    @Published
     private var pendingInitialFocusID: String?
 
+    @ObservationIgnored
     private var shouldFocusInitialPlaceholder = false
 
     var isInitialFocusPending: Bool {
@@ -128,8 +126,8 @@ private struct CoordinatedFocusScopeModifier<Value: Hashable>: ViewModifier {
 
 private struct CoordinatedInitialFocusModifier: ViewModifier {
 
-    @EnvironmentObject
-    private var coordinator: FocusCoordinator
+    @Environment(FocusCoordinator.self)
+    private var coordinator
 
     @FocusState
     private var isPlaceholderFocused: Bool
@@ -167,8 +165,8 @@ private struct CoordinatedInitialFocusModifier: ViewModifier {
 
 private struct CoordinatedFocusModifier: ViewModifier {
 
-    @EnvironmentObject
-    private var coordinator: FocusCoordinator
+    @Environment(FocusCoordinator.self)
+    private var coordinator
 
     @FocusState
     private var localSelection: String?

@@ -42,7 +42,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
     @State
     private var viewModel: PagingLibraryViewModel<Library>
 
-    @StateObject
+    @State
     private var focusCoordinator = FocusCoordinator(waitingFor: Focus.firstElement.rawValue)
 
     @StoredValue
@@ -121,7 +121,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
                         .if(element.id == viewModel.displayedElements.first?.id) { view in
                             view
                                 .coordinatedFocus(Focus.firstElement.rawValue)
-                                .environmentObject(focusCoordinator)
+                                .environment(focusCoordinator)
                         }
                     #endif
             }
@@ -280,7 +280,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
             viewModel.refresh()
         }
         #if os(tvOS)
-        .environmentObject(focusCoordinator)
+        .environment(focusCoordinator)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if let parent = viewModel.library.parent as? BaseItemDto {

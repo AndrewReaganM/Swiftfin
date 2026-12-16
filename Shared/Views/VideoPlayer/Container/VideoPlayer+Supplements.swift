@@ -62,7 +62,7 @@ extension VideoPlayer.UIContainerViewController {
                     .coordinatedFocus(ViewState.Focus.supplementContent(supplement.id))
             }
             .environment(viewState)
-            .environmentObject(viewState.focusCoordinator)
+            .environment(viewState.focusCoordinator)
             .environment(mediaSession)
             #if os(iOS)
             .background {
